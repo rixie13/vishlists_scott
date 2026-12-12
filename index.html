@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY NEW YEAR SCOTTERSON</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  :root {
+    --gold:#f5c95c; --gold-soft:#ffe9b8; --accent:#8fc4ff;
+    --green:#9df0c6; --red:#ff9aa5; --text:#eef2fa; --muted:#9aa8c7;
+  }
+  body {
+    min-height:100vh; color:var(--text); overflow-x:hidden; padding-bottom:90px;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(120,200,255,.10) 0%, transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 20%, rgba(245,201,92,.08) 0%, transparent 55%),
+      radial-gradient(ellipse 800px 500px at 90% 80%, rgba(110,230,170,.07) 0%, transparent 55%),
+      radial-gradient(ellipse 900px 600px at 30% 100%, rgba(120,90,255,.08) 0%, transparent 60%),
+      linear-gradient(180deg,#070b18 0%, #0b1224 50%, #0f1a33 100%);
+    background-attachment:fixed;
+  }
+
+  /* ===== звёзды ===== */
+  .star { position:fixed; background:#fff; border-radius:50%; z-index:0;
+          animation: twinkle 3s infinite alternate; pointer-events:none; }
+  @keyframes twinkle { from { opacity:.15; } to { opacity:.7; } }
+
+  /* ===== гирлянда ===== */
+  .top-garland { position:absolute; top:0; left:0; right:0; height:84px; overflow:hidden; z-index:99; }
+  .bulb { position:absolute; width:15px; height:15px; border-radius:50%;
+          filter:drop-shadow(0 0 8px currentColor); animation:pulse 2.6s infinite alternate;
+          cursor:pointer; pointer-events:auto; transition:transform .18s; }
+  .bulb::before { content:''; position:absolute; top:-6px; left:50%; width:2px; height:8px;
+                  background:#2b3552; transform:translateX(-50%); }
+  .bulb:hover { transform:scale(1.5); }
+  .bulb.playing { animation:pulse .6s infinite alternate; }
+  @keyframes pulse { 0% { opacity:.45; } 100% { opacity:1; } }
+
+  /* ===== снег ===== */
+  .snow { position:fixed; top:-30px; z-index:0; color:#fff; opacity:.3;
+          animation: fall linear infinite; pointer-events:none; user-select:none; filter:blur(.3px); }
+  @keyframes fall { to { transform: translateY(112vh) rotate(360deg); } }
+
+  .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:24px; }
+
+  h1 { text-align:center; font-size:clamp(2.2em,6vw,3.4em); margin:28px 0 6px;
+       font-weight:800; letter-spacing:-.5px;
+       background:linear-gradient(90deg,#ffe9b8,#f5c95c,#fff6dd,#f5c95c,#ffe9b8);
+       background-size:250% 100%;
+       -webkit-background-clip:text; background-clip:text; color:transparent;
+       animation: goldShine 7s ease-in-out infinite; }
+  @keyframes goldShine { 0%,100% { background-position:0% 0; } 50% { background-position:100% 0; } }
+  h1 small { display:block; font-size:.32em; font-weight:600; letter-spacing:3px; color:#5a6588;
+             background:none; -webkit-text-fill-color:#5a6588; text-transform:uppercase; margin-top:6px; }
+  .sub { text-align:center; margin-bottom:16px; color:var(--muted); font-size:1.02em; }
+
+  .top-line { display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .countdown { font-size:.95em; font-weight:600; color:var(--gold-soft);
+               background:rgba(245,201,92,.08); border:1px solid rgba(245,201,92,.35);
+               padding:9px 24px; border-radius:30px; }
+  .music-pill { font-size:.85em; color:var(--muted); background:rgba(255,255,255,.05);
+                border:1px solid rgba(255,255,255,.14); padding:9px 18px; border-radius:30px; }
+  .music-pill b { color:var(--green); }
+
+  /* ===== карточки ===== */
+  .card {
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px; padding:28px; margin-bottom:20px;
+    box-shadow:0 12px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(12px); position:relative; overflow:hidden;
+    transition:transform .25s, border-color .25s;
+  }
+  .card::before { content:''; position:absolute; top:0; left:15%; right:15%; height:1px;
+                  background:linear-gradient(90deg, transparent, rgba(245,201,92,.55), transparent); }
+  .card:hover { transform:translateY(-2px); border-color:rgba(245,201,92,.28); }
+
+  h2 { margin:0 0 16px; font-size:1.25em; font-weight:700; color:var(--gold-soft); }
+  h3.user { margin:20px 0 6px; color:var(--gold-soft); font-size:1.05em; }
+
+  label { display:block; margin:14px 0 6px; font-size:.9em; color:var(--muted); font-weight:600; }
+  input, select, textarea {
+    width:100%; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.15);
+    background:rgba(5,9,20,.45); color:var(--text); font-size:1em; outline:none; transition:all .2s;
+  }
+  input::placeholder, textarea::placeholder { color:#4d5876; }
+  input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(245,201,92,.12); }
+  select option { color:#000; }
+
+  button {
+    margin-top:16px; padding:12px 28px; border:none; border-radius:14px; cursor:pointer;
+    font-size:.95em; font-weight:700; color:#1a1206;
+    background:linear-gradient(180deg,#ffe9a8,#f0bd4e); transition:all .2s;
+    box-shadow:0 5px 18px rgba(240,189,78,.25);
+  }
+  button:hover { filter:brightness(1.07); transform:translateY(-2px); }
+  button.ghost { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.22); color:var(--text); box-shadow:none; }
+  button.ghost:hover { border-color:var(--gold); color:var(--gold-soft); }
+  button.red { background:rgba(255,110,130,.13); border:1px solid rgba(255,110,130,.45); color:var(--red); box-shadow:none; }
+  button.red:hover { background:rgba(255,110,130,.25); }
+  .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start; }
+  .btn-row > * { margin-top:16px; }
+
+  .hint { font-size:.85em; color:var(--muted); margin-top:8px; line-height:1.55; }
+  hr { border:none; border-top:1px solid rgba(255,255,255,.09); margin:22px 0; }
+
+  .msg { margin-top:12px; padding:12px 16px; border-radius:12px; display:none; font-size:.95em; }
+  .msg.ok  { display:block; background:rgba(110,230,170,.1); border:1px solid rgba(110,230,170,.35); color:var(--green); }
+  .msg.err { display:block; background:rgba(255,110,130,.1); border:1px solid rgba(255,110,130,.35); color:var(--red); }
+
+  .wish-item { background:rgba(5,9,20,.4); border-radius:16px; padding:14px; margin-top:14px;
+               display:flex; gap:14px; align-items:flex-start; border:1px solid rgba(255,255,255,.08);
+               transition:border-color .2s; }
+  .wish-item:hover { border-color:rgba(245,201,92,.3); }
+  .wish-item img { width:92px; height:92px; object-fit:cover; border-radius:12px; flex-shrink:0;
+                   border:1px solid rgba(245,201,92,.35); }
+  .wish-item a { color:var(--accent); word-break:break-all; text-decoration:none; font-weight:600; }
+  .wish-item a:hover { text-decoration:underline; }
+  .small { font-size:.85em; color:var(--muted); margin-top:5px; }
+
+  .assign { background:linear-gradient(120deg, rgba(245,201,92,.1), rgba(255,140,150,.06));
+            border:1px dashed rgba(245,201,92,.5); border-radius:16px;
+            padding:18px; margin-top:10px; font-size:1.12em; }
+  .assign b { color:var(--gold); }
+
+  .hidden { display:none; }
+
+  .tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .tab { padding:10px 22px; border-radius:12px; cursor:pointer; background:rgba(255,255,255,.06);
+         font-size:.9em; font-weight:600; margin:0; box-shadow:none; color:var(--muted);
+         border:1px solid transparent; transition:all .2s; }
+  .tab.active { background:rgba(245,201,92,.14); color:var(--gold-soft); border-color:rgba(245,201,92,.4); }
+
+  .pair-line { padding:10px; border-bottom:1px solid rgba(255,255,255,.07); font-size:1.05em; }
+  .pair-line b { color:var(--gold); }
+
+  .admin-btn { margin-top:8px; padding:6px 14px; font-size:.78em; }
+
+  .notify-msg { margin-top:6px; white-space:pre-wrap; font-size:.9em; color:var(--muted);
+                background:rgba(0,0,0,.3); border-radius:10px; padding:10px; }
+  .notify-actions { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+  .notify-actions a { display:inline-block; text-decoration:none; padding:6px 14px; }
+  .hidden-clipboard { position:absolute; left:-9999px; width:1px; height:1px; }
+
+  /* ===== музыка ===== */
+  .music-btn {
+    position:fixed; bottom:24px; right:24px; z-index:300;
+    width:56px; height:56px; border-radius:50%; border:1px solid rgba(245,201,92,.6);
+    background:rgba(7,11,24,.92); color:var(--gold); font-size:1.3em; margin:0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.45); transition:transform .2s;
+  }
+  .music-btn:hover { transform:scale(1.1); }
+  .music-btn.playing { animation:musicPulse 1.4s infinite alternate; }
+  @keyframes musicPulse { from { box-shadow:0 6px 20px rgba(0,0,0,.45); }
+                          to   { box-shadow:0 0 26px rgba(245,201,92,.6); } }
+
+  .audio-panel {
+    position:fixed; bottom:96px; right:24px; z-index:290;
+    width:340px; background:rgba(7,11,24,.96); border:1px solid rgba(245,201,92,.5);
+    border-radius:18px; overflow:hidden; box-shadow:0 10px 36px rgba(0,0,0,.55);
+  }
+  .audio-head { display:flex; justify-content:space-between; align-items:center; padding:10px 14px;
+                color:var(--gold-soft); font-size:.92em; font-weight:700; }
+  .audio-close { margin:0; padding:2px 11px; font-size:1em; border-radius:8px; cursor:pointer;
+                 background:rgba(255,110,130,.2); color:var(--red); border:1px solid rgba(255,110,130,.4); box-shadow:none; }
+  .audio-panel audio { display:block; width:100%; }
+
+  .song-toast {
+    position:fixed; bottom:24px; left:24px; z-index:300;
+    background:rgba(7,11,24,.95); border:1px solid rgba(245,201,92,.5); border-radius:14px;
+    padding:12px 18px; color:var(--gold-soft); font-size:.95em; font-weight:600; max-width:340px;
+    box-shadow:0 8px 26px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(12px); transition:all .4s; pointer-events:none;
+  }
+  .song-toast.show { opacity:1; transform:translateY(0); }
+
+  .equalizer { display:none; position:fixed; bottom:88px; right:30px; z-index:300;
+               gap:4px; align-items:flex-end; height:26px; }
+  .equalizer.on { display:flex; }
+  .equalizer i { width:4px; border-radius:3px; background:var(--gold);
+                 animation:eq .8s infinite alternate ease-in-out; }
+  .equalizer i:nth-child(2) { animation-delay:.15s; }
+  .equalizer i:nth-child(3) { animation-delay:.3s; }
+  .equalizer i:nth-child(4) { animation-delay:.45s; }
+  @keyframes eq { from { height:6px; opacity:.5; } to { height:24px; opacity:1; } }
+
+  footer { text-align:center; margin-top:40px; font-size:.9em; letter-spacing:4px;
+           color:#3d4a6e; user-select:none; text-transform:uppercase; }
+  .credits { text-align:center; color:#4a5578; font-size:.8em; margin-top:12px; }
+</style>
+</head>
+<body>
+
+<div class="top-garland" id="garland"></div>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Включить/выключить музыку">&#9834;</button>
+<div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i></div>
+
+<div class="audio-panel hidden" id="audioPanel">
+  <div class="audio-head">
+    <span id="audioTitle">Скоты FM</span>
+    <button class="audio-close" onclick="stopMusic()">&#10005;</button>
+  </div>
+  <div id="audioBox"></div>
+</div>
+
+<div class="song-toast" id="songToast"></div>
+
+<div class="wrap">
+  <h1>HAPPY NEW YEAR SCOTTERSON<small>сезон 2026 · все права на подарки защищены</small></h1>
+  <p class="sub">Кому ты Санта, кому ты Дед</p>
+
+  <div class="top-line">
+    <div class="countdown" id="countdown"></div>
+    <div class="music-pill"><b>кликни по гирлянде</b> — песня включится сама</div>
+  </div>
+
+  <!-- ======== ВХОД ======== -->
+  <div id="authCard" class="card">
+    <h2>Вход</h2>
+    <label>Имя (как в семье)</label>
+    <input id="loginName" placeholder="Например: Нели">
+    <label>Пароль</label>
+    <input id="loginPass" type="password" placeholder="Напиши простой, чтобы его запомнить">
+    <div id="registerSecretRow">
+      <label>Секретное слово (для восстановления пароля на всякий случай) — только для нового аккаунта</label>
+      <input id="loginSecret" placeholder="Например: кличка кота. Не рассказывай никому!">
+      <p class="hint">Если забыли пароль — введёте это слово и зададите новый. Регистрировавшимся раньше — советую дописать слово через «Секретное слово» в кабинете.</p>
+    </div>
+    <button onclick="loginOrRegister()">Я готов(а) расчехлять свой кэш</button>
+    <div id="authMsg" class="msg"></div>
+    <p class="hint">Новичок? Придумай имя, пароль и секретное слово — аккаунт создастся сам. Олд? Входи как обычно (секретное поле игнорируй)</p>
+    <hr>
+    <button class="ghost" onclick="openRecovery()">Забыли пароль? Восстановить</button>
+  </div>
+
+  <!-- ======== ВОССТАНОВЛЕНИЕ ПАРОЛЯ ======== -->
+  <div id="recoveryCard" class="card hidden">
+    <h2>Восстановление пароля</h2>
+    <div id="recoveryStep1">
+      <label>Ваше имя</label>
+      <input id="recName" placeholder="Имя, на которое регистрировались">
+      <button onclick="recoveryStep1()">Дальше</button>
+      <div id="recMsg1" class="msg"></div>
+    </div>
+    <div id="recoveryStep2" class="hidden">
+      <label>Секретное слово</label>
+      <input id="recSecret" type="password" placeholder="Слово, которое вы задали при регистрации">
+      <label>Новый пароль</label>
+      <input id="recNewPass" type="password" placeholder="Придумайте новый пароль">
+      <label>Повторите новый пароль</label>
+      <input id="recNewPass2" type="password" placeholder="Ещё раз, для верности">
+      <button onclick="recoveryFinish()">Сменить пароль</button>
+      <div id="recMsg2" class="msg"></div>
+    </div>
+    <button class="ghost" onclick="backToAuth()">Вернуться ко входу</button>
+  </div>
+
+  <!-- ======== ЛИЧНЫЙ КАБИНЕТ ======== -->
+  <div id="userPanel" class="hidden">
+    <div class="card">
+      <h2>Вишлист — <span id="userName"></span></h2>
+      <label>Выбери маркетплейс</label>
+      <select id="mp">
+        <option value="Wildberries">Wildberries</option>
+        <option value="Ozon">Ozon</option>
+      </select>
+
+      <label>Адрес (ближайший ПВЗ)</label>
+      <textarea id="addr" rows="2" placeholder="Город, улица, адрес ПВЗ"></textarea>
+
+      <hr>
+      <label>Ссылка на твой VK-профиль (чтобы Санта мог написать)</label>
+      <input id="myVk" placeholder="https://vk.com/твой_логин">
+      <p class="hint">После жеребьёвки администратору будет удобно отправить тебе уведомление по этой ссылке.</p>
+
+      <hr>
+      <label>Секретное слово (для восстановления пароля)</label>
+      <input id="mySecret" type="password" placeholder="Задайте или обновите — пригодится, если пароль забудется">
+      <p class="hint">Сохраняется вместе с профилем. Уже заданное слово можно поменять.</p>
+
+      <button onclick="saveProfile()">Сохранить</button>
+      <div id="profMsg" class="msg"></div>
+
+      <hr style="border:none; border-top:1px solid rgba(255,255,255,.1); margin:20px 0;">
+      <h2>Закинуть подарок в вишлист</h2>
+      <label>Ссылка на товар</label>
+      <input id="wLink" placeholder="вставь ссылку с WB или Ozon">
+      <label>Картинка (ссылка или файл с компа, по желанию)</label>
+      <input id="wImg" placeholder="https://.../photo.jpg">
+      <input type="file" id="wFile" accept="image/*" style="margin-top:10px;" onchange="pickFile(this)">
+      <label>Комментарий (необязательно)</label>
+      <input id="wNote" placeholder="размер, цвет, «не дарить носки»">
+      <button onclick="addWish()">Добавить</button>
+      <div id="wishMsg" class="msg"></div>
+      <div id="myWishes"></div>
+    </div>
+
+    <div class="card">
+      <h2>Твой тайный санта</h2>
+      <div id="myAssign" class="assign">Пока секрет: мать ещё не тасовала шапки. Жди жеребьёвку!</div>
+    </div>
+
+    <button class="red" onclick="logout()">Слинься (выйти)</button>
+  </div>
+
+  <!-- ======== АДМИНКА ======== -->
+  <div id="adminPanel" class="hidden">
+    <div class="card">
+      <h2>Панель верховного босса</h2>
+      <p class="hint">Здесь видно ВСЁ. Кнопка «сбросить пароль» — для участников, которые забыли и пароль, и секретное слово.</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="adminTab(0,this)">Все вишлисты</div>
+      <div class="tab" onclick="adminTab(1,this)">Жеребьёвка</div>
+    </div>
+
+    <div id="adminTab0" class="card">
+      <h2>Вишлисты участников</h2>
+      <div id="allWishes"></div>
+      <hr>
+      <button class="red" onclick="clearAllWishes()">Удалить все вишлисты</button>
+      <p class="hint">Стирает подарки у всех участников сразу. Аккаунты, пароли и жеребьёвка останутся. Действие необратимо — приложение попросит подтвердить.</p>
+      <hr>
+      <button class="red" onclick="clearAllUsers()">Удалить всех пользователей</button>
+      <p class="hint">Полный сброс: удаляет все аккаунты вместе с паролями, вишлистами и жеребьёвкой. Включайте только для начала нового раунда игры с чистого листа. Действие необратимо — приложение попросит подтвердить дважды.</p>
+    </div>
+
+    <div id="adminTab1" class="hidden card">
+      <h2>Жеребьёвка</h2>
+      <p class="hint">Алгоритм честный: случайно и так, чтобы никто не дарил сам себе.</p>
+      <div class="btn-row">
+        <button onclick="runDraw()">Тасовать шапки!</button>
+        <button class="ghost" onclick="resetDraw()">Сбросить результаты жеребьёвки</button>
+      </div>
+      <div id="drawMsg" class="msg"></div>
+      <div id="drawResult"></div>
+      <p class="hint">Сброс удаляет все пары: у участников снова будет «жди жеребьёвку», а уведомления в VK очистятся. Вишлисты при этом не трогаются.</p>
+    </div>
+
+    <div class="card">
+      <h2>Уведомления в VK</h2>
+      <p class="hint">После жеребьёвки здесь появится готовое сообщение для каждого участника: кому дарит и вишлист получателя. Нажмите «Копировать сообщение», затем «Открыть чат в VK» — и отправьте текст участнику.</p>
+      <div id="notifyBlock"></div>
+    </div>
+
+    <button class="red" onclick="logout()">Выйти</button>
+  </div>
+
+  <footer>HAPPY NEW YEAR SCOTTERSON</footer>
+  <p class="credits">Скоты · музыка играет по клику на гирлянду</p>
+</div>
+
+<script>
+/* ================= ХРАНИЛИЩЕ ================= */
+const DB_KEY = 'secretSantaDB';
+function loadDB(){ return JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"draw":{}}'); }
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+/* ====== ДАННЫЕ АДМИНА (смените при желании) ====== */
+const ADMIN_LOGIN    = 'admin';      // логин администратора
+const ADMIN_PASSWORD = 'santa2026';  // пароль администратора
+
+let currentUser = null;
+
+/* ================= ОБРАТНЫЙ ОТСЧЁТ ================= */
+function tick(){
+  const now = new Date();
+  const ny = new Date(now.getFullYear() + 1, 0, 1);
+  const diff = ny - now;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  document.getElementById('countdown').textContent =
+    `До Нового года: ${d} дн. ${h} ч. ${m} мин. ${s} сек.`;
+}
+setInterval(tick, 1000); tick();
+
+/* ================= ЗВЁЗДЫ ================= */
+for (let i = 0; i < 60; i++){
+  const st = document.createElement('div');
+  st.className = 'star';
+  const size = 1 + Math.random() * 2.2;
+  st.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*70}vh;` +
+    `width:${size}px;height:${size}px;animation-delay:${Math.random()*3}s;`;
+  document.body.appendChild(st);
+}
+
+/* ================= ГИРЛЯНДА (клик = музыка) ================= */
+(function makeGarland(){
+  const colors = ['#f5c95c','#8fc4ff','#9df0c6','#ff9aa5','#c9a6ff','#7fe8dd'];
+  const garland = document.getElementById('garland');
+  const n = Math.floor(window.innerWidth / 45);
+  for (let i = 0; i < n; i++){
+    const x = 20 + i * 45;
+    const sag = 10 + Math.sin(i * 1.1) * 12;
+    const wire = document.createElement('div');
+    wire.style.cssText = `position:absolute;left:${x}px;top:${8 + sag}px;width:1.5px;height:14px;background:#2b3552;`;
+    garland.appendChild(wire);
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    b.style.cssText = `left:${x - 7}px;top:${22 + sag}px;background:${colors[i % colors.length]};color:${colors[i % colors.length]};`;
+    b.style.animationDelay = (i % 6) * 0.4 + 's';
+    b.onclick = playRandom;
+    b.title = 'Кликни — песня включится сама';
+    garland.appendChild(b);
+  }
+})();
+
+/* ================= СНЕГОПАД ================= */
+const snowSymbols = ['\u2744','\u2745','\u2746','\u2022'];
+for (let i = 0; i < 45; i++){
+  const s = document.createElement('div');
+  s.className = 'snow';
+  s.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.fontSize = (8 + Math.random() * 17) + 'px';
+  s.style.animationDuration = (6 + Math.random() * 11) + 's';
+  s.style.animationDelay = (-Math.random() * 11) + 's';
+  s.style.opacity = .2 + Math.random() * .5;
+  document.body.appendChild(s);
+}
+
+/* ============ ПЛЕЙЛИСТ (аудиофайлы в папке songs рядом с HTML) ============
+   Если какого-то файла в папке нет — просто удалите его строку отсюда.
+   Имена файлов должны совпадать точь-в-точь. */
+const MUSIC = [
+  { artist:'aespa',        title:'Jingle Bell Rock',          file:'songs/aespa - Jingle Bell Rock.mp3' },
+  { artist:'KISS OF LIFE', title:'Greedy',                    file:'songs/KISS OF LIFE - Greedy.mp3' },
+  { artist:'TWICE',        title:'Merry & Happy',             file:'songs/TWICE - Merry & Happy.mp3' },
+  { artist:'Mariah Carey', title:'All I Want For Christmas',  file:'songs/Mariah Carey - All I Want For Christmas Is You.mp3' },
+  { artist:'Ariana Grande',title:'Santa Tell Me',             file:'songs/Ariana Grande - Santa Tell Me.mp3' },
+  { artist:'IVE',          title:'BLACKHOLE',                 file:'songs/IVE - BLACKHOLE.mp3' },
+  { artist:'BTS',          title:'Hooligan',                  file:'songs/BTS - Hooligan.mp3' },
+  { artist:'Red Velvet',   title:'Cosmic',                    file:'songs/Red Velvet - Cosmic.mp3' },
+  { artist:'BLACKPINK',    title:'WHISTLE',                   file:'songs/BLACKPINK - WHISTLE.mp3' },
+  { artist:'CORTIS',       title:'What You Want',             file:'songs/CORTIS - What You Want.mp3' },
+  { artist:'NewJeans',     title:'GODS',                      file:'songs/NewJeans - GODS.mp3' },
+  { artist:'NCT 127',      title:'Blingy',                    file:'songs/NCT 127 - Blingy.mp3' }
+];
+
+/* ============ ПЛЕЕР: полная песня + автозапуск + непрерывный плейлист ============ */
+let musicOn = false, currentSong = -1, audioEl = null, failStreak = 0;
+
+function setBell(playing){
+  const btn = document.getElementById('musicBtn');
+  btn.classList.toggle('playing', playing);
+  btn.textContent = playing ? '\u266B' : '\u266A';
+  document.getElementById('equalizer').classList.toggle('on', playing);
+  document.querySelectorAll('.bulb').forEach(b => b.classList.toggle('playing', playing));
+}
+
+function playRandom(){
+  let idx, attempts = 0;
+  do {
+    idx = Math.floor(Math.random() * MUSIC.length);
+    attempts++;
+  } while (MUSIC.length > 1 && idx === currentSong && attempts < 20);
+
+  if (audioEl){ audioEl.pause(); audioEl = null; }
+
+  currentSong = idx;
+  musicOn = true;
+  setBell(true);
+
+  const s = MUSIC[idx];
+  document.getElementById('audioPanel').classList.remove('hidden');
+  document.getElementById('audioTitle').textContent = `Играет: ${s.artist} — ${s.title}`;
+
+  document.getElementById('audioBox').innerHTML =
+    `<audio id="naudio" src="${encodeURI(s.file)}" controls autoplay preload="auto"
+        style="width:100%; display:block;"></audio>`;
+
+  audioEl = document.getElementById('naudio');
+  audioEl.volume = 0.8;
+
+  audioEl.onerror = () => {
+    failStreak++;
+    if (failStreak >= MUSIC.length){
+      showToast('Ни один файл не нашёлся. Проверьте папку songs и имена файлов');
+      stopMusic();
+      return;
+    }
+    showToast(`Файл «${s.file}» не найден — включаю другую песню`);
+    currentSong = -1;
+    playRandom();
+  };
+
+  audioEl.onended = () => { failStreak = 0; if (musicOn) playRandom(); };
+
+  audioEl.play().then(() => { failStreak = 0; }).catch(() => {
+    showToast('Нажмите кнопку воспроизведения в плеере — автозапуск заблокирован настройками браузера');
+  });
+
+  showToast(`Играет: ${s.artist} — ${s.title}`);
+}
+
+function stopMusic(){
+  musicOn = false;
+  currentSong = -1;
+  failStreak = 0;
+  if (audioEl){ audioEl.pause(); audioEl = null; }
+  setBell(false);
+  document.getElementById('audioBox').innerHTML = '';
+  document.getElementById('audioPanel').classList.add('hidden');
+}
+
+function toggleMusic(){
+  if (musicOn) { stopMusic(); return; }
+  playRandom();
+}
+
+let toastTimer = null;
+function showToast(text){
+  const el = document.getElementById('songToast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+/* ================= СООБЩЕНИЯ ================= */
+function showMsg(id, text, ok){
+  const el = document.getElementById(id);
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.textContent = text;
+}
+
+/* ================= АВТОРИЗАЦИЯ ================= */
+function loginOrRegister(){
+  const name = document.getElementById('loginName').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!name || !pass) return showMsg('authMsg','Введите имя и пароль', false);
+
+  const db = loadDB();
+
+  /* --- вход администратора: логин + пароль --- */
+  if (name === ADMIN_LOGIN && pass === ADMIN_PASSWORD){
+    currentUser = { __admin:true, name:'Администратор' };
+    document.getElementById('authCard').classList.add('hidden');
+    document.getElementById('recoveryCard').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    renderAdmin();
+    renderNotify(loadDB());
+    showToast('Панель администратора открыта');
+    return;
+  }
+
+  /* --- обычный вход / регистрация --- */
+  if (db.users[name]){
+    if (db.users[name].pass !== pass) return showMsg('authMsg','Пароль неверный (если забыли — ниже есть «Забыли пароль?»)', false);
+  } else {
+    const secret = document.getElementById('loginSecret').value.trim();
+    db.users[name] = { pass, secret, mp:'Wildberries', addr:'', vk:'', wishes:[] };
+    saveDB(db);
+    showToast(`Добро пожаловать в игру, ${name}!`);
+  }
+  currentUser = db.users[name];
+  currentUser.name = name;
+  document.getElementById('authCard').classList.add('hidden');
+  document.getElementById('recoveryCard').classList.add('hidden');
+  document.getElementById('userPanel').classList.remove('hidden');
+  document.getElementById('userName').textContent = name;
+  document.getElementById('mp').value = currentUser.mp;
+  document.getElementById('addr').value = currentUser.addr;
+  document.getElementById('myVk').value = currentUser.vk || '';
+  document.getElementById('mySecret').value = currentUser.secret || '';
+  renderMyWishes();
+  renderMyAssign();
+}
+
+function logout(){
+  currentUser = null;
+  document.getElementById('userPanel').classList.add('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('recoveryCard').classList.add('hidden');
+  document.getElementById('authCard').classList.remove('hidden');
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginSecret').value = '';
+}
+
+/* ================= ВОССТАНОВЛЕНИЕ ПАРОЛЯ ================= */
+let recoveryUser = null;
+
+function openRecovery(){
+  document.getElementById('authCard').classList.add('hidden');
+  document.getElementById('recoveryCard').classList.remove('hidden');
+  document.getElementById('recoveryStep1').classList.remove('hidden');
+  document.getElementById('recoveryStep2').classList.add('hidden');
+  document.getElementById('recName').value = '';
+  showMsg('recMsg1','', true);
+}
+
+function backToAuth(){
+  document.getElementById('recoveryCard').classList.add('hidden');
+  document.getElementById('authCard').classList.remove('hidden');
+  recoveryUser = null;
+}
+
+function recoveryStep1(){
+  const name = document.getElementById('recName').value.trim();
+  if (!name) return showMsg('recMsg1','Введите имя', false);
+
+  const db = loadDB();
+  if (!db.users[name]) return showMsg('recMsg1','Такого имени нет. Проверьте написание — имена чувствительны к пробелам и регистру', false);
+
+  if (!db.users[name].secret){
+    return showMsg('recMsg1','У этого аккаунта нет секретного слова. Попросите администратора сбросить пароль через панель', false);
+  }
+
+  recoveryUser = name;
+  document.getElementById('recoveryStep1').classList.add('hidden');
+  document.getElementById('recoveryStep2').classList.remove('hidden');
+  showMsg('recMsg2','', true);
+}
+
+function recoveryFinish(){
+  const secret = document.getElementById('recSecret').value;
+  const p1 = document.getElementById('recNewPass').value;
+  const p2 = document.getElementById('recNewPass2').value;
+
+  const db = loadDB();
+  const u = db.users[recoveryUser];
+
+  if (secret !== u.secret) return showMsg('recMsg2','Секретное слово не совпало', false);
+  if (!p1 || p1.length < 3) return showMsg('recMsg2','Новый пароль — минимум 3 символа', false);
+  if (p1 !== p2) return showMsg('recMsg2','Пароли не совпадают', false);
+
+  u.pass = p1;
+  saveDB(db);
+
+  document.getElementById('recSecret').value = '';
+  document.getElementById('recNewPass').value = '';
+  document.getElementById('recNewPass2').value = '';
+  document.getElementById('recoveryStep2').classList.add('hidden');
+  document.getElementById('recoveryStep1').classList.remove('hidden');
+  document.getElementById('recName').value = '';
+  recoveryUser = null;
+
+  showToast('Пароль обновлён. Теперь входите с новым');
+  backToAuth();
+}
+
+/* ================= ПРОФИЛЬ ================= */
+function saveProfile(){
+  currentUser.mp = document.getElementById('mp').value;
+  currentUser.addr = document.getElementById('addr').value.trim();
+  currentUser.vk = document.getElementById('myVk').value.trim();
+  const sec = document.getElementById('mySecret').value.trim();
+  if (sec) currentUser.secret = sec;
+  const db = loadDB();
+  db.users[currentUser.name] = currentUser;
+  saveDB(db);
+  showMsg('profMsg','Данные сохранены', true);
+}
+
+/* ================= ВИШЛИСТ ================= */
+let pickedImage = '';
+
+function pickFile(input){
+  const f = input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = e => { pickedImage = e.target.result; };
+  reader.readAsDataURL(f);
+}
+
+function addWish(){
+  const link = document.getElementById('wLink').value.trim();
+  const img  = pickedImage || document.getElementById('wImg').value.trim();
+  const note = document.getElementById('wNote').value.trim();
+  if (!link && !img) return showMsg('wishMsg','Добавьте хотя бы ссылку или картинку', false);
+
+  currentUser.wishes.push({ link, img, note });
+  const db = loadDB();
+  db.users[currentUser.name] = currentUser;
+  saveDB(db);
+
+  document.getElementById('wLink').value = '';
+  document.getElementById('wImg').value = '';
+  document.getElementById('wNote').value = '';
+  document.getElementById('wFile').value = '';
+  pickedImage = '';
+  renderMyWishes();
+  showMsg('wishMsg','Подарок добавлен', true);
+}
+
+function removeWish(i){
+  currentUser.wishes.splice(i,1);
+  const db = loadDB();
+  db.users[currentUser.name] = currentUser;
+  saveDB(db);
+  renderMyWishes();
+}
+
+function wishHTML(w, canDelete, idx){
+  let h = '<div class="wish-item">';
+  if (w.img) h += `<img src="${w.img}" alt="фото">`;
+  h += '<div>';
+  if (w.link) h += `<a href="${w.link}" target="_blank">Ссылка на товар</a>`;
+  else h += '<span class="small">ссылки нет — интрига</span>';
+  if (w.note) h += `<div class="small">${w.note}</div>`;
+  if (canDelete) h += `<button class="red" style="margin-top:8px;padding:6px 14px;font-size:.75em" onclick="removeWish(${idx})">Удалить</button>`;
+  h += '</div></div>';
+  return h;
+}
+
+function renderMyWishes(){
+  const box = document.getElementById('myWishes');
+  box.innerHTML = currentUser.wishes.length
+    ? currentUser.wishes.map((w,i) => wishHTML(w, true, i)).join('')
+    : '<p class="hint">Вишлист пока пуст. Добавьте первый подарок.</p>';
+}
+
+function renderMyAssign(){
+  const db = loadDB();
+  const box = document.getElementById('myAssign');
+  if (db.draw[currentUser.name])
+    box.innerHTML = `Ты даришь подарок: <b>${db.draw[currentUser.name]}</b>. Веди себя естественно, это всего лишь миссия`;
+  else
+    box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
+}
+
+/* ================= АДМИНКА ================= */
+function adminTab(n, el){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('adminTab0').classList.toggle('hidden', n !== 0);
+  document.getElementById('adminTab1').classList.toggle('hidden', n !== 1);
+}
+
+function resetUserPass(name){
+  const newPass = prompt(`Новый пароль для ${name}:`);
+  if (!newPass) return;
+  if (newPass.length < 3) return alert('Пароль слишком короткий — минимум 3 символа');
+  const db = loadDB();
+  if (db.users[name]){
+    db.users[name].pass = newPass;
+    saveDB(db);
+    showToast(`Пароль для ${name} сброшен. Скажите ему новый!`);
+    renderAdmin();
+  }
+}
+
+function clearAllWishes(){
+  const db = loadDB();
+  const names = Object.keys(db.users);
+  if (!names.length) return alert('Пользователей пока нет — удалять нечего');
+  const total = names.reduce((sum, n) => sum + (db.users[n].wishes || []).length, 0);
+  if (!total) return alert('Все вишлисты и так пусты');
+
+  if (!confirm(`Удалить все подарки у ${names.length} участников (всего ${total} позиций)?\nОтменить это будет нельзя.`)) return;
+
+  names.forEach(n => db.users[n].wishes = []);
+  saveDB(db);
+  renderAdmin();
+  renderNotify(db);
+  showToast(`Все вишлисты очищены (${total} позиций)`);
+}
+
+function clearAllUsers(){
+  const db = loadDB();
+  const names = Object.keys(db.users);
+  if (!names.length) return alert('Пользователей и так нет');
+
+  if (!confirm(`Удалить всех пользователей (${names.length} чел.)?\n` +
+      `Вместе с ними сотрутся пароли, вишлисты и результаты жеребьёвки.\nОтменить это будет нельзя.`)) return;
+
+  /* второе подтверждение — защита от случайного нажатия */
+  if (!confirm('Точно удаляем ВСЁ? Последний шанс передумать.')) return;
+
+  db.users = {};
+  db.draw = {};
+  saveDB(db);
+  renderAdmin();
+  renderNotify(db);
+  showToast('Все пользователи и жеребьёвка удалены. Чистый лист');
+}
+
+function renderAdmin(){
+  const db = loadDB();
+  const box = document.getElementById('allWishes');
+  const names = Object.keys(db.users);
+  box.innerHTML = names.length
+    ? names.map(name => {
+        const u = db.users[name];
+        let h = `<h3 class="user">${name} — ${u.mp} · ПВЗ: ${u.addr || 'инкогнито'}${u.vk ? ' · VK: есть' : ''}</h3>`;
+        h += u.wishes.length
+          ? u.wishes.map(w => wishHTML(w, false, -1)).join('')
+          : '<p class="hint">вишлист пуст</p>';
+        h += `<button class="ghost admin-btn" onclick="resetUserPass('${name.replace(/'/g, "\\'")}')">сбросить пароль</button>`;
+        return h;
+      }).join('')
+    : '<p class="hint">Пользователей пока нет.</p>';
+
+  const res = document.getElementById('drawResult');
+  const keys = Object.keys(db.draw);
+  res.innerHTML = keys.length
+    ? keys.map(k => `<div class="pair-line"><b>${k}</b> дарит: <b>${db.draw[k]}</b></div>`).join('')
+    : '<p class="hint">Жеребьёвка не проводилась.</p>';
+}
+
+/* ================= УВЕДОМЛЕНИЯ В VK (простая схема без сервера) ============
+   Приложение само собирает готовый текст для каждого дарителя,
+   а администратор копирует его и отправляет в личку VK одним кликом. */
+
+function vkEsc(name){
+  /* безопасный идентификатор для атрибутов и id скрытых textarea */
+  return String(name).replace(/[^a-zA-Zа-яА-Я0-9]/g, '_');
+}
+
+function buildMessage(giver, recipient, db){
+  const r = db.users[recipient] || {};
+  const wishes = (r.wishes || []).map((w,i) =>
+    `${i+1}. ${w.link || 'без ссылки'}${w.note ? ' — ' + w.note : ''}`).join('\n');
+  return `Тайный Санта, жеребьёвка прошла!\n\n` +
+    `Ты даришь подарок: ${recipient}\n` +
+    (r.addr ? `Доставка (ПВЗ): ${r.addr}\n` : '') +
+    (wishes ? `\nВишлист получателя:\n${wishes}` : '\nВишлист получателя пока пуст — выбери подарок сам.');
+}
+
+function renderNotify(db){
+  const box = document.getElementById('notifyBlock');
+  const keys = Object.keys(db.draw);
+  if (!keys.length){
+    box.innerHTML = '<p class="hint">Уведомления появятся после жеребьёвки. Ссылки на VK участники указывают в своём кабинете.</p>';
+    return;
+  }
+
+  box.innerHTML = keys.map(giver => {
+    const u = db.users[giver] || {};
+    const vk = u.vk || '';
+    const msg = buildMessage(giver, db.draw[giver], db);
+    const id = vkEsc(giver);
+    const vkHref = vk.startsWith('http') ? vk : 'https://' + vk;
+
+    return `<div class="pair-line" style="padding:14px 0;">
+      <b>${giver}</b> дарит <b>${db.draw[giver]}</b>
+      <div class="notify-msg">${msg.replace(/</g,'&lt;')}</div>
+      <div class="notify-actions">
+        <button class="ghost admin-btn" style="margin-top:0" onclick="copyMsg(this,'ta_${id}')">Копировать сообщение</button>
+        ${vk
+          ? `<a class="ghost admin-btn" style="margin-top:0" href="${vkHref}" target="_blank">Открыть чат в VK</a>`
+          : '<span class="hint" style="margin-top:0;padding:4px 0;">нет VK-ссылки — участник не заполнил профиль</span>'}
+      </div>
+      <textarea id="ta_${id}" class="hidden-clipboard">${msg}</textarea>
+    </div>`;
+  }).join('');
+}
+
+function copyMsg(btn, taId){
+  const ta = document.getElementById(taId);
+  if (!ta) return;
+  ta.select();
+  navigator.clipboard.writeText(ta.value).then(() => {
+    btn.textContent = 'Скопировано';
+    setTimeout(() => btn.textContent = 'Копировать сообщение', 1500);
+  }).catch(() => {
+    /* запасной путь для старых браузеров */
+    document.execCommand('copy');
+    btn.textContent = 'Скопировано';
+    setTimeout(() => btn.textContent = 'Копировать сообщение', 1500);
+  });
+}
+
+/* ================= ЖЕРЕБЬЁВКА ================= */
+function runDraw(){
+  const db = loadDB();
+  const names = Object.keys(db.users);
+  if (names.length < 2) return showMsg('drawMsg','Нужно минимум 2 участника', false);
+
+  const shuffled = [...names];
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const draw = {};
+  for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
+  db.draw = draw;
+  saveDB(db);
+  showMsg('drawMsg','Жеребьёвка проведена. Готовые уведомления — в блоке «Уведомления в VK» ниже', true);
+  renderAdmin();
+  renderNotify(db);
+}
+
+function resetDraw(){
+  const db = loadDB();
+  const keys = Object.keys(db.draw);
+  if (!keys.length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
+
+  if (!confirm(`Сбросить результаты жеребьёвки (${keys.length} пар)?\n` +
+      `Участники снова увидят «жди жеребьёвку», а уведомления в VK очистятся.\nВишлисты и аккаунты не пострадают. Отменить будет нельзя.`)) return;
+
+  db.draw = {};
+  saveDB(db);
+  showMsg('drawMsg','Результаты жеребьёвки сброшены. Можно тасовать шапки заново', true);
+  renderAdmin();
+  renderNotify(db);
+  showToast('Результаты жеребьёвки сброшены');
+}
+</script>
+</body>
+</html>
